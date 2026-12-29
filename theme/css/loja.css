@@ -68,7 +68,8 @@ h1, h2, h3 { line-height: 1.25; }
 
 /* ---------- grade de produtos ---------- */
 .woocommerce ul.products, ul.products { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-ul.products::before, ul.products::after { content: none; }
+.woocommerce ul.products::before, .woocommerce ul.products::after { content: none; }
+ul.products mark.count { background: none; color: var(--cor-texto-suave); font-weight: 400; }
 ul.products li.product { margin: 0; border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 12px; display: flex; flex-direction: column; background: #fff; }
 ul.products li.product a img { aspect-ratio: 1; object-fit: contain; margin: 0 0 8px; }
 ul.products li.product .woocommerce-loop-product__title, ul.products li.product .woocommerce-loop-category__title { font-size: .9rem; font-weight: 500; color: var(--cor-texto); margin: 0 0 8px; padding: 0; }
