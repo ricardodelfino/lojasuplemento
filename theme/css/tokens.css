@@ -27,4 +27,14 @@
 	--raio: 6px;
 	--largura: 1200px;
 	--espaco: 16px;
+
+	/* As variaveis do proprio WooCommerce (woocommerce.css), apontadas para as nossas:
+	   todo botao e aviso do WooCommerce segue a identidade sem regra por cima. */
+	--wc-primary: var(--cor-destaque);
+	--wc-primary-text: var(--cor-destaque-texto);
+	--wc-secondary: var(--cor-destaque);
+	--wc-secondary-text: var(--cor-destaque-texto);
+	--wc-form-border-radius: var(--raio);
+	--wc-red: var(--cor-erro);
+	--wc-green: var(--cor-dinheiro);
 }

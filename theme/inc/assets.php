@@ -26,3 +26,12 @@ function loja_assets() {
 	wp_dequeue_style( 'global-styles' );
 	wp_dequeue_style( 'classic-theme-styles' );
 }
+
+// Do CSS do WooCommerce fica so o geral (estrelas, galeria, avisos). O de
+// layout e o de tela pequena sao floats e larguras que a grade de `loja.css`
+// faria sobrescrevendo com !important: sem eles, cada propriedade tem um dono.
+add_filter( 'woocommerce_enqueue_styles', 'loja_woo_css' );
+function loja_woo_css( $folhas ) {
+	unset( $folhas['woocommerce-layout'], $folhas['woocommerce-smallscreen'] );
+	return $folhas;
+}
