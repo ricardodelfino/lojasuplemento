@@ -36,7 +36,8 @@ Tres travas, que saem juntas na abertura (Fase 5):
 - `@` e `www`: A 187.127.37.86 com proxy. `*`, `pay`, MX, DKIM, `sac` e as page rules ficaram como estavam.
 - SSL Full (strict), Always Use HTTPS. Origin Certificate de `lojasuplemento.com.br` e `*.lojasuplemento.com.br` ate 25/12/2041, instalado pelo `clpctl site:install:certificate`.
 
-## Ainda nao feito
+## Feito depois (secao 06)
 
-- Backup no restic (`/root/backup-restic.sh` ganha o sistema `lojasuplemento` quando a Loja tiver dados: Fase 4).
-- Breeze. O `atacado-core` (ativo, ramo `loja-canal` do Atacado) e os forks do Inter e do Pagar.me (inativos, sem credenciais) ja estao la; HPOS ligado.
+- Backup no restic: sistema `loja` em `/root/backup-restic.sh`, Drive e R2, 07:20 UTC (`/etc/cron.d/backup-loja`).
+- Breeze 2.6.7 com as opcoes do Atacado.
+- Inter e Pagar.me ativos com as credenciais do MMF (certificados em `private_html/chave-inter/`), `BANCO_INTER_DISABLE_WEBHOOKS`. Brevo com o dominio autenticado e remetente `pedidos@lojasuplemento.com.br`.

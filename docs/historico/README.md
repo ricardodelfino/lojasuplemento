@@ -7,3 +7,4 @@
 | 03 | A Loja no servidor e no dominio, fechada (29/12/2026) |
 | 04 | Fase 1: o catalogo espelhado, ensaiado na Loja (29/12/2026) |
 | 05 | Tema da Loja e a loja configurada (29/12/2026) |
+| 06 | Pagamento, e-mail, preco, cache e backup (29/12/2026) |
