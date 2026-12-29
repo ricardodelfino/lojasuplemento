@@ -39,4 +39,4 @@ Tres travas, que saem juntas na abertura (Fase 5):
 ## Ainda nao feito
 
 - Backup no restic (`/root/backup-restic.sh` ganha o sistema `lojasuplemento` quando a Loja tiver dados: Fase 4).
-- `atacado-core`, os forks do Inter e do Pagar.me e o Breeze: entram com a Fase 1 (o deploy de plugins do Atacado ganhou a Loja como primeiro destino).
+- Breeze. O `atacado-core` (ativo, ramo `loja-canal` do Atacado) e os forks do Inter e do Pagar.me (inativos, sem credenciais) ja estao la; HPOS ligado.

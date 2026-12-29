@@ -26,7 +26,7 @@ Achado no caminho: a rota do Worker sem `/*` so pega a home SEM query. `/?qualqu
 
 ## Logo provisorio
 
-`theme/img/` (gerado por `scripts/logo/gerar-logo.py`, texto em curva na Montserrat Black Italic, no estilo do logo do MMF): `logo-escuro.svg` (cabecalho preto), `logo-claro.svg`, as versoes da etapa 2 sem "Meu Mundo Fit" e `icone.svg`. Previa: `docs/logo-provisorio.png`. Aguarda o OK do Ricardo.
+`theme/img/` (gerado por `scripts/logo/gerar-logo.py`, texto em curva na Montserrat Black Italic, no estilo do logo do MMF): `logo-escuro.svg` (cabecalho preto), `logo-claro.svg`, as versoes da etapa 2 sem "Meu Mundo Fit" e `icone.svg`. Previa: `docs/logo-provisorio.png`. Ricardo preferiu so o texto ate mandar o definitivo (secao 04): os arquivos sairam do repo.
 
 ## Fase 1 no repo do Atacado (comecada, NAO enviada)
 
