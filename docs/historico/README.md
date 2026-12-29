@@ -1,0 +1,7 @@
+# Historico
+
+| secao | titulo |
+|---|---|
+| 01 | Migracao do MMF da Cloudways para a Hostinger (03/10/2026) |
+| 02 | Fase 0 da loja nova: o que foi medido (29/12/2026) |
+| 03 | A Loja no servidor e no dominio, fechada (29/12/2026) |

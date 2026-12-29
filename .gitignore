@@ -1,0 +1,45 @@
+# OS e editor
+.DS_Store
+Thumbs.db
+*.code-workspace
+.vscode/
+.idea/
+
+# Segredos (NUNCA commitar)
+*.env
+.env*
+!.env.example
+wp-config.php
+infra/.secrets/
+*service-account*.json
+client_secret*.json
+*-credentials.json
+*.pem
+*.p12
+*.key
+*.crt
+*.csr
+id_rsa*
+id_ed25519*
+
+# Dados do site (nunca no git)
+*.sql
+*.sql.gz
+*.tar
+*.tar.gz
+*.zip
+uploads/
+/dump_*
+/backup*/
+
+# Rascunho e temporario
+/scratch/
+/scratch*
+*.log
+*.tmp
+cookies.txt
+node_modules/
+
+# Gerados
+**/*.min.css
+**/*.min.js
