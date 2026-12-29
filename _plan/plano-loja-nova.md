@@ -17,7 +17,7 @@ O Meu Mundo Fit (MMF) roda WordPress 6.2, WooCommerce 7.1, Storefront, 37 plugin
 | Pedidos pagos em 2026 | 9 a 29 por mes ate agosto, depois 2 a 6 por mes |
 | Avaliacoes | 1.871 em 791 produtos (2014-2019) |
 | Conteudo | 168 posts de blog, 32 paginas, redirects do Yoast Premium |
-| URLs | produto `/loja/<slug>/`, categoria `/loja/categoria/...` |
+| URLs | produto `/loja/<slug>/`, categoria `/loja/categoria/...` (a Loja NAO repete: ver Fase 4) |
 | Fitpoints | 16,8 milhoes de pontos em 92 mil contas. Os ganhos nos ultimos 12 meses somam so **132.665 pontos (R$ 1.327) em 5.714 contas** |
 
 **Decisoes do Ricardo (29/12/2026):**
@@ -106,7 +106,8 @@ O Meu Mundo Fit (MMF) roda WordPress 6.2, WooCommerce 7.1, Storefront, 37 plugin
 - Etapa 2 (so lojasuplemento.com.br): quando o trafego do Search Console tiver migrado, uns 6 meses depois. A troca e so do token do logo.
 
 ### Fase 4: carga do catalogo e migracao dos dados
-- Carga inicial pelo espelho. O slug da Loja e o do MMF quando o produto casa, para manter `/loja/<slug>/` igual. A estrutura de links da Loja e a do MMF (`/loja/`, `/loja/categoria/`).
+- Carga inicial pelo espelho. O slug do produto da Loja e o do MMF quando o produto casa (option `as_espelho_slugs`), para o redirecionamento ser so a troca do prefixo.
+- **Links da Loja sem `/loja/`** (Ricardo, 29/12/2026: o nome agora e Loja Suplemento, `/loja/` no link nao faz sentido): produto `/produto/<slug>/`, categoria `/categoria/<pai>/<filha>/`, marca `/marca/<slug>/`, atributo `/sabor/<termo>/` (como o Atacado), vitrine `/produtos/`, carrinho `/carrinho/`, checkout `/finalizar-compra/`, conta `/minha-conta/`, posts do blog na raiz (como no MMF) e categoria do blog `/blog/<slug>/`. Ja aplicado na Loja em 29/12/2026.
 - **Clientes:** as contas reais, sem robo, com o hash da senha preservado (a mesma senha funciona; o WordPress atualiza o hash no primeiro login) e os enderecos de cobranca e entrega. Login pelo Google pelo e-mail, como no Atacado (secao 46).
 - **Anilhas:** so os pontos ganhos nos ultimos 12 meses, cada lote vencendo 1 ano depois do ganho, sem o log antigo. O canal loja ganha validade nas Anilhas. O Atacado continua sem validade. O regulamento da pagina de Anilhas da Loja diz a validade de 1 ano.
 - **Avaliacoes:** as que casaram, com nota, data e "compra verificada", no produto da Loja.
@@ -115,7 +116,16 @@ O Meu Mundo Fit (MMF) roda WordPress 6.2, WooCommerce 7.1, Storefront, 37 plugin
 
 ### Fase 5: troca de dominio (com hora marcada, anuncios do MMF pausados)
 - Cloudflare: Single Redirect `meumundofit.com.br/*` -> `lojasuplemento.com.br/${1}` (301), mantido no minimo 1 ano.
-- Na Loja, uma tabela de "caminho antigo -> novo" antes do 404, para o que mudou: categorias da arvore do Atacado, produtos sem par (vao para a marca ou categoria), redirects antigos do Yoast.
+- **Redirecionamento por padrao, de um salto so (301), sem cadeia** (`meumundofit.com.br` -> `lojasuplemento.com.br` e o prefixo novo juntos, na MESMA regra):
+  - `/loja/carrinho/` -> `/carrinho/`; `/loja/finalizar-compra/` -> `/finalizar-compra/`; `/loja/` -> `/produtos/`;
+  - `/loja/categoria/<caminho>/` -> `/categoria/<caminho novo>/` (pela tabela, a arvore e a do Atacado);
+  - `/loja/marca/...` e `/marca/...` -> `/marca/<slug>/` (conferir o caminho de marca do MMF na lista do Search Console);
+  - `/loja/ofertas/<tag>/` -> a categoria ou marca que corresponde, ou `/produtos/`;
+  - `/loja/<atributo>/<termo>/` -> `/<atributo>/<termo>/`;
+  - `/loja/<slug>/` -> `/produto/<slug>/` (o que sobra de `/loja/` e produto);
+  - o resto (blog, paginas, `/minha-conta/`) fica igual.
+- Na Loja, uma tabela de "caminho antigo -> novo" antes do 404, para o que nao segue o padrao: categorias da arvore do Atacado, produtos sem par (vao para a marca ou categoria), redirects antigos do Yoast.
+- Conferencia: as 16.957 URLs com impressao (`docs/dados/gsc-urls-mmf-2026-12.tsv`) passam por um script que segue o redirecionamento e exige UM salto e 200 no fim; as que dao 404 viram linha na tabela.
 - Search Console: "Mudanca de endereco". Tambem: GA4 (mesma propriedade, fluxo novo), Merchant (site novo, feed do canal loja), webhooks e retornos do Inter e do Pagar.me, Brevo (dominio remetente, SPF/DKIM/DMARC), Bling, Central (token e id da loja), Google Meu Negocio, Reclame Aqui.
 - E-mail aos clientes pelo Brevo do MMF: o Meu Mundo Fit agora e Loja Suplemento, a mesma senha vale. Sem falar de pontos.
 - O MMF velho fica 30 dias parado, com backup, e depois e desligado (o PHP 8.2 sai do servidor).

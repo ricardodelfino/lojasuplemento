@@ -11,7 +11,7 @@ Criada em 29/12/2026 (secao 03). Mesmo VPS do Atacado (187.127.37.86, CloudPanel
 | WordPress | 7.2, pt_BR, WooCommerce 11.4.2. Admin `ricardo` (senha em `LOJA_WP_ADMIN_PASSWORD`) |
 | wp-config | `AS_CANAL=loja`, `AS_LOJA_FECHADA=true`, `DISABLE_WP_CRON`, `WP_ENVIRONMENT_TYPE=staging` (vira `production` na abertura) |
 | Cron | crontab do usuario: `wp cron event run --due-now` a cada 5 min, log em `~/logs/cron/` |
-| Links | os do MMF: produto `/loja/<slug>/`, categoria `/loja/categoria/`, atributo `/loja/`, carrinho `/loja/carrinho/`, checkout `/loja/finalizar-compra/`, conta `/minha-conta/` |
+| Links | sem `/loja/` (29/12/2026): produto `/produto/<slug>/`, categoria `/categoria/`, marca `/marca/`, atributo `/sabor/<termo>/`, vitrine `/produtos/`, `/carrinho/`, `/finalizar-compra/`, `/minha-conta/`, blog na raiz e `/blog/<categoria>/`. O redirecionamento dos links do MMF esta na Fase 5 do plano |
 
 ## Enquanto a Loja esta fechada
 

@@ -56,3 +56,26 @@ Testes no ramo: `tests/canal-test.php`, `tests/espelho-test.php` (no CI e no `pr
 4. Editar um produto no Atacado e ver na Loja em menos de 1 minuto.
 
 A Loja ja tem o `atacado-core` do ramo ativo, `AS_ESPELHO_SEGREDO` e `AS_ESPELHO_MESTRE_URL`.
+
+## Ligado (29/12/2026, com ordem do Ricardo)
+
+- Push do Atacado: `83db68c` (canal), `ee5edbf` (espelho), `5c08f79` (a chamada por 127.0.0.1 nao confere a cadeia do certificado: a origem so tem o Origin Certificate da Cloudflare e o primeiro ensaio deu cURL 60; a assinatura garante as pontas). O deploy de plugins mandou primeiro para a Loja e depois para o Atacado. Atacado conferido: home, carrinho, conta e a camiseta 200; schema `OnlineStore` "Atacado Suplemento" igual; `as_canal()` = atacado, tabela de revenda carregada.
+- `AS_ESPELHO_SEGREDO` e `AS_ESPELHO_LOJA_URL` no `wp-config.php` do Atacado.
+- Aviso de ponta a ponta: um save da camiseta 105336 no Atacado entrou na fila, o aviso saiu no tique seguinte do cron do Atacado e a Loja buscou o produto (igual, nada regravado). **Demora hoje: ate ~10 min**, porque as acoes agendadas das duas lojas rodam no cron de 5 em 5 minutos (a acao assincrona da Loja chama o proprio dominio pela Cloudflare, e a regra da obra barra o IP do servidor). Depois da abertura fica em segundos.
+- Carga inicial: `as_espelho_conferir()`, 127 paginas de 40 produtos, ~20 s por pagina, tocada por um laco de `wp action-scheduler run` no servidor (log em `~/logs/carga-espelho.log`).
+
+## Links sem `/loja/` (Ricardo, 29/12/2026)
+
+"Agora que o nome e Loja Suplemento nao faz sentido manter o `/loja/` nos links": aplicado na Loja no mesmo dia.
+
+| | antes (MMF) | Loja |
+|---|---|---|
+| produto | `/loja/<slug>/` | `/produto/<slug>/` |
+| categoria | `/loja/categoria/...` | `/categoria/<pai>/<filha>/` |
+| marca | `/marca/<slug>/` | `/marca/<slug>/` |
+| atributo | `/loja/<atributo>/<termo>/` | `/<atributo>/<termo>/` (como o Atacado) |
+| vitrine | `/loja/` | `/produtos/` |
+| carrinho, checkout | `/loja/carrinho/`, `/loja/finalizar-compra/` | `/carrinho/`, `/finalizar-compra/` |
+| conta, blog, paginas | `/minha-conta/`, raiz | iguais; categoria do blog em `/blog/<slug>/` (o `/categoria/` e dos produtos) |
+
+O redirecionamento (um salto so, do dominio velho e do prefixo velho na mesma regra) e a conferencia das 16.957 URLs do Search Console estao na Fase 5 do plano. Na lista do Search Console: 15.035 URLs `/loja/<slug>/` (23.682 cliques), 500 `/loja/<atributo>/<termo>/`, 207 `/loja/categoria/`, 209 `/marca/`, e o blog na raiz.
