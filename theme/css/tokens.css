@@ -1,0 +1,30 @@
+/*
+ * As cores e medidas da Loja Suplemento: o UNICO lugar para trocar a identidade.
+ * Hoje sao as do Meu Mundo Fit (theme_mods do Storefront, 29/12/2026); quando a
+ * marca nova chegar, muda aqui e mais nada.
+ *
+ * Cor por PAPEL, nunca por tela (regra do Atacado):
+ *   --cor-destaque  botao de comprar, link, preco
+ *   --cor-topo      cabecalho e rodape
+ */
+:root {
+	--cor-topo: #000000;
+	--cor-topo-texto: #ffffff;
+	--cor-faixa: #191919;
+	--cor-menu: #191919;
+	--cor-destaque: #00a1de;
+	--cor-destaque-escuro: #0088c5;
+	--cor-destaque-texto: #ffffff;
+	--cor-texto: #232323;
+	--cor-texto-suave: #6b6b6b;
+	--cor-fundo: #ffffff;
+	--cor-fundo-suave: #f5f6f7;
+	--cor-borda: #e3e5e8;
+	--cor-dinheiro: #0a7d3c;
+	--cor-erro: #c62828;
+
+	--fonte: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	--raio: 6px;
+	--largura: 1200px;
+	--espaco: 16px;
+}

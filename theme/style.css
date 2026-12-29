@@ -1,0 +1,11 @@
+/*
+Theme Name: Loja Suplemento
+Theme URI: https://lojasuplemento.com.br
+Description: Tema proprio da Loja Suplemento (ex-Meu Mundo Fit). Simples de proposito: poucas folhas, cores em tokens (css/tokens.css), templates do WooCommerce sem sobrescrever. Quem calcula preco, frete e cadastro e o plugin atacado-core.
+Author: Loja Suplemento
+Version: 1.0.0
+Requires at least: 7.0
+Requires PHP: 8.1
+Text Domain: loja
+*/
+/* O CSS mora em css/. Este arquivo so existe porque o WordPress exige o cabecalho. */
