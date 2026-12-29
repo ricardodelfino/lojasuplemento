@@ -6,3 +6,4 @@
 | 02 | Fase 0 da loja nova: o que foi medido (29/12/2026) |
 | 03 | A Loja no servidor e no dominio, fechada (29/12/2026) |
 | 04 | Fase 1: o catalogo espelhado, ensaiado na Loja (29/12/2026) |
+| 05 | Tema da Loja e a loja configurada (29/12/2026) |

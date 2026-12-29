@@ -16,7 +16,7 @@
 | | |
 |---|---|
 | Passo 1 | FEITO em 03/10/2026 (cutover 18:02 UTC): MMF saiu da Cloudways para a Hostinger. Ver `docs/historico/01-migracao-hostinger.md` |
-| Passo 2 | Loja nova em `lojasuplemento.com.br`: Fase 0 (medicao) feita em 29/12/2026, `docs/historico/02-fase-0-medicao.md`. Site criado e FECHADO (so o IP do Ricardo) em 29/12/2026: `infra/servidor.md`, `docs/historico/03-servidor-e-dominio.md`. Catalogo espelhado ensaiado (secao 04), liga com o push do Atacado. Atacado e o MESTRE do catalogo; a Loja e espelho. Tema proprio neste repo; `atacado-core` vem do repo do Atacado |
+| Passo 2 | Loja nova em `lojasuplemento.com.br`: Fase 0 (medicao) feita em 29/12/2026, `docs/historico/02-fase-0-medicao.md`. Site criado e FECHADO (so o IP do Ricardo) em 29/12/2026: `infra/servidor.md`, `docs/historico/03-servidor-e-dominio.md`. Catalogo espelhado no ar (secao 04). Tema proprio ativo, deploy pelo pre-push (secao 05). Atacado e o MESTRE do catalogo; a Loja e espelho. Tema proprio neste repo; `atacado-core` vem do repo do Atacado |
 | Origem | Cloudways, `CLOUDWAYS_*` em `infra/production.env` (apagar depois do cancelamento) |
 | Destino | Hostinger KVM4 Sao Paulo, 187.127.37.86, Ubuntu 26.04, CloudPanel 2.5 (so Nginx: `.htaccess` nao vale), MariaDB 11.8 |
 | MMF no destino | usuario `meumundofit`, raiz `/home/meumundofit/htdocs/meumundofit.com.br`, privados em `/home/meumundofit/htdocs/private_html`, PHP 8.2 (pool proprio, `pm = dynamic`, 15 filhos), banco `meumundofit` |
