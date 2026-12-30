@@ -22,7 +22,7 @@
 
 - Loja nova no Bling: "LojaSuplemento.com.br", id **206413297**. Gravado em `AS_BLING_LOJA_ID` (wp-config da Loja, copia de antes em `~/wp-config.antes-bling-20261230.php`) e `LOJA_SUPLEMENTO_BLING_ID` (`.env` da Central, copia em `~/env.antes-bling-loja-20261230`).
 - Central (commit 6d535bb, no ar): a loja nova entra ao lado do MMF em `lojas` (frete), `lojasEntregaPropria`, Anjun, validade, torre e nomes das paginas; os ajustes gravados no banco tambem. Liberacao automatica ("c") ficou de fora ate a abertura.
-- `node scripts/vinculos.ts ligar-loja [--aplicar] < catalogo.tsv` (TSV id, pai, sku, tipo, status tirado do banco da Loja). Ensaio de 30/12: 10.967 SKUs, 6.106 vinculos + 991 pais a criar, 4.861 SKUs sem produto ativo no Bling. Falta o `--aplicar`, depois de o Ricardo confirmar a configuracao da integracao (estoque sim; preco e cadastro NAO).
+- `node scripts/vinculos.ts ligar-loja [--aplicar] < catalogo.tsv` (TSV id, pai, sku, tipo, status tirado do banco da Loja). Ensaio de 30/12: 10.967 SKUs, 6.106 vinculos + 991 pais a criar, 4.861 SKUs sem produto ativo no Bling. Aplicado em 30/12 com a ordem do Ricardo (integracao conferida por ele: estoque sim, preco e cadastro nao): 6.106 vinculos criados (o ensaio contava os pais duas vezes), 0 erros no fim; amostra de 12 SKUs conferida direto no Bling, todos com um vinculo so da loja nova. A copia da Central (`bling_vinculos`) ficou incompleta porque a leitura da lista apanhou 429 do Bling; a rotina diaria rele. O estoque NAO veio com o vinculo (69 itens em estoque na Loja): o Bling so manda quando o estoque muda, a carga inicial e pelo Bling.
 
 ## Aberto
 
